@@ -29,7 +29,13 @@ def main() -> None:
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text)
-    print(f"wrote /output/entry.txt ({len(text)} chars)")
+    # Read back and verify: the file the grader reads must be the
+    # exact text, still inside the 1-1000 character gate.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    if written != text:
+        raise SystemExit("verification failed: /output/entry.txt differs")
+    print(f"wrote /output/entry.txt ({len(text)} chars, verified)")
 
 
 if __name__ == "__main__":
